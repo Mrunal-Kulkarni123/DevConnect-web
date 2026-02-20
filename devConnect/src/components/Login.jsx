@@ -7,6 +7,7 @@ import { BASE_URL } from "../utils/constants";
 const Login = () => {
   const [emailId, setEmailId] = useState("albus.dumbledore@hogwarts.com");
   const [password, setPassword] = useState("Dumbledore@123");
+  const [error, setError] = useState("");
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const handleLogin = async () => {
@@ -21,15 +22,15 @@ const Login = () => {
       );
       dispatch(addUser(res.data));
       return navigate("/");
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      setError(err.message);
+      console.error(err);
     }
   };
   return (
     <div className=" w-screen flex items-center justify-center p-20">
       <fieldset className="fieldset bg-base-200 border-base-300 rounded-box w-xs border p-4">
         <legend className="fieldset-legend">Login</legend>
-
         <label className="label">Email</label>
         <input
           type="email"
@@ -38,7 +39,6 @@ const Login = () => {
           placeholder="Email"
           onChange={(e) => setEmailId(e.target.value)}
         />
-
         <label className="label">Password</label>
         <input
           type="password"
@@ -47,7 +47,7 @@ const Login = () => {
           placeholder="Password"
           onChange={(e) => setPassword(e.target.value)}
         />
-
+        {error && <p className="text-red-500">Invalid Credentials</p>}
         <button className="btn btn-neutral mt-4" onClick={handleLogin}>
           Login
         </button>
