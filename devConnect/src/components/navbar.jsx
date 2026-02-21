@@ -88,6 +88,12 @@ const NavBar = () => {
                     Connections
                   </Link>
                 </li>
+                <li>
+                  <Link to="/requests" className="nb-menu-item">
+                    <span className="nb-menu-icon">👥</span>
+                    Requests
+                  </Link>
+                </li>
                 <li className="nb-menu-divider" />
                 <li>
                   <button
