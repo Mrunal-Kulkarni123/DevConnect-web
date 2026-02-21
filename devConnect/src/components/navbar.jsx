@@ -34,10 +34,10 @@ const NavBar = () => {
             {user && (
               <>
                 {/* Welcome text */}
-                <p className="font-medium">Welcome {user.firstName}</p>
+                <p className="font-medium">Welcome, {user.firstName}</p>
 
                 {/* Profile photo */}
-                <div className="w-15 h-15 rounded-full overflow-hidden">
+                <div className="w-12 h-12 rounded-full overflow-hidden">
                   <img
                     alt="profile"
                     src={user.photoUrl}
