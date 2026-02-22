@@ -1,6 +1,22 @@
+import axios from "axios";
+import { useDispatch } from "react-redux";
+import { removeUserFromFeed } from "../utils/feedSlice";
+import { BASE_URL } from "../utils/constants";
 const UserCard = ({ user }) => {
   const { firstName, lastName, photoUrl, age, gender, about } = user;
-
+  const dispatch = useDispatch();
+  const handleSendRequest = async (status, userId) => {
+    try {
+      const res = await axios.post(
+        BASE_URL + "/request/send/" + status + "/" + userId,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeUserFromFeed(userId));
+    } catch (err) {
+      console.log(err.message);
+    }
+  };
   return (
     <div className="uc-card">
       <div className="uc-photo-wrapper">
@@ -22,10 +38,16 @@ const UserCard = ({ user }) => {
       )}
 
       <div className="uc-actions">
-        <button className="uc-btn uc-btn-ignore">
+        <button
+          className="uc-btn uc-btn-ignore"
+          onClick={() => handleSendRequest("ignored", user._id)}
+        >
           <span>✕</span> Ignore
         </button>
-        <button className="uc-btn uc-btn-interested">
+        <button
+          className="uc-btn uc-btn-interested"
+          onClick={() => handleSendRequest("interested", user._id)}
+        >
           <span>♥</span> Interested
         </button>
       </div>

@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux";
 import { BASE_URL } from "../utils/constants";
-import { addRequests } from "../utils/requestsSlice";
+import { addRequests, removeRequest } from "../utils/requestsSlice";
 import { useEffect } from "react";
 import axios from "axios";
 
@@ -8,6 +8,18 @@ const Requests = () => {
   const dispatch = useDispatch();
   const requests = useSelector((store) => store.requests);
 
+  const reviewRequest = async (status, _id) => {
+    try {
+      const res = axios.post(
+        BASE_URL + "/request/review/" + status + "/" + _id,
+        {},
+        { withCredentials: true },
+      );
+      dispatch(removeRequest(_id));
+    } catch (err) {
+      console.log(err.message);
+    }
+  };
   const fetchRequests = async () => {
     try {
       const res = await axios.get(BASE_URL + "/user/requests", {
@@ -75,8 +87,18 @@ const Requests = () => {
                 </div>
 
                 <div className="rq-actions">
-                  <button className="rq-btn rq-btn-reject">✕ Reject</button>
-                  <button className="rq-btn rq-btn-accept">♥ Accept</button>
+                  <button
+                    className="rq-btn rq-btn-reject"
+                    onClick={() => reviewRequest("rejected", request._id)}
+                  >
+                    ✕ Reject
+                  </button>
+                  <button
+                    className="rq-btn rq-btn-accept"
+                    onClick={() => reviewRequest("accepted", request._id)}
+                  >
+                    ♥ Accept
+                  </button>
                 </div>
               </div>
             );
