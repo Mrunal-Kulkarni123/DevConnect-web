@@ -174,21 +174,20 @@ const EditProfile = ({ user }) => {
           text-transform: uppercase;
         }
 
-        .ep-input,
-        .ep-textarea {
-          font-family: 'DM Sans', sans-serif;
-          font-size: 14px;
-          color: oklch(var(--bc));
-          background: oklch(var(--b1));
-          border: 1.5px solid oklch(var(--b3));
-          border-radius: 10px;
-          padding: 9px 13px;
-          outline: none;
-          transition: border-color 0.2s, box-shadow 0.2s;
-          box-sizing: border-box;
-          width: 100%;
-        }
-
+.ep-input,
+.ep-textarea {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  color: oklch(var(--bc));
+  background: oklch(var(--b3));          /* ← was --b1, now a lighter shade */
+  border: 1.5px solid rgba(255,255,255,0.15);  /* ← subtle but visible border */
+  border-radius: 10px;
+  padding: 9px 13px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+  width: 100%;
+}
         .ep-input::placeholder,
         .ep-textarea::placeholder {
           color: oklch(var(--bc) / 0.35);
